@@ -1,10 +1,22 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+
 import 'data/diary_state.dart';
+import 'firebase_options.dart';
 import 'screens/login_screen.dart';
+import 'screens/main_shell_screen.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    debugPrint('Firebase initialization error: $e');
+  }
   runApp(const TalaArawanApp());
 }
 
@@ -37,11 +49,14 @@ class _TalaArawanAppState extends State<TalaArawanApp> {
       child: AnimatedBuilder(
         animation: _diaryController,
         builder: (context, _) {
+          final isLoggedIn = Firebase.apps.isNotEmpty &&
+              FirebaseAuth.instance.currentUser != null;
+
           return MaterialApp(
             title: 'TALA ARAWAN — Digital Diary',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.buildTheme(_diaryController.currentTheme),
-            home: const LoginScreen(),
+            home: isLoggedIn ? const MainShellScreen() : const LoginScreen(),
             builder: (context, child) {
               final isDesktop = MediaQuery.of(context).size.width > 500;
               if (!isDesktop) {
@@ -50,12 +65,12 @@ class _TalaArawanAppState extends State<TalaArawanApp> {
 
               // Responsive mobile frame layout for desktop and tablet screens
               return Scaffold(
-                backgroundColor: const Color(0xFF2E201B), // Cozy deep espresso backdrop
+                backgroundColor: const Color(
+                  0xFF2E201B,
+                ), // Cozy deep espresso backdrop
                 body: Center(
                   child: Container(
-                    constraints: const BoxConstraints(
-                      maxWidth: 430,
-                    ),
+                    constraints: const BoxConstraints(maxWidth: 430),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(32),
                       boxShadow: [

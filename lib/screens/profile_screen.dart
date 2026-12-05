@@ -12,9 +12,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool _dailyReminder = true;
-  bool _pinLock = false;
-
   @override
   Widget build(BuildContext context) {
     final diary = DiaryProvider.of(context);
@@ -82,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Maria Tala",
+                          diary.displayName,
                           style: GoogleFonts.literata(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -91,7 +88,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          "@maria_tala • Tala Arawan Keeper",
+                          "@${diary.username} • ${diary.isAuthenticated ? 'Cloud Synced' : 'Local Mode'}",
                           style: GoogleFonts.dmSans(
                             fontSize: 13,
                             color: theme.onSurfaceVariant,
@@ -108,7 +105,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            "Member since Oct 2024",
+                            diary.memberSince,
                             style: GoogleFonts.dmSans(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -196,10 +193,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           color: theme.onSurfaceVariant,
                         ),
                       ),
-                      value: _dailyReminder,
+                      value: diary.dailyReminder,
                       activeThumbColor: theme.primaryContainer,
                       onChanged: (val) {
-                        setState(() => _dailyReminder = val);
+                        diary.updatePreferences(dailyReminder: val);
                       },
                     ),
                     Divider(height: 1, indent: 16, endIndent: 16, color: theme.outlineVariant.withValues(alpha: 0.5)),
@@ -219,10 +216,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           color: theme.onSurfaceVariant,
                         ),
                       ),
-                      value: _pinLock,
+                      value: diary.pinLock,
                       activeThumbColor: theme.primaryContainer,
                       onChanged: (val) {
-                        setState(() => _pinLock = val);
+                        diary.updatePreferences(pinLock: val);
                       },
                     ),
                     Divider(height: 1, indent: 16, endIndent: 16, color: theme.outlineVariant.withValues(alpha: 0.5)),
@@ -275,7 +272,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       trailing: const Icon(Icons.logout_rounded,
                           color: Color(0xFFBA1A1A)),
-                      onTap: () {
+                      onTap: () async {
+                        await diary.signOut();
+                        if (!context.mounted) return;
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(

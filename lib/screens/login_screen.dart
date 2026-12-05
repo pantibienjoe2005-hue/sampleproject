@@ -39,13 +39,16 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     setState(() {
       _errorMessage = null;
     });
 
+    final diary = DiaryProvider.of(context);
     final usernameOrEmail = _usernameOrEmailController.text.trim();
     final password = _passwordController.text.trim();
+
+    String? authError;
 
     if (_isSignUp) {
       final firstName = _firstNameController.text.trim();
@@ -70,31 +73,58 @@ class _LoginScreenState extends State<LoginScreen> {
         });
         return;
       }
+
+      setState(() {
+        _isLoading = true;
+      });
+
+      authError = await diary.signUp(
+        firstName: firstName,
+        lastName: lastName,
+        username: usernameOrEmail,
+        email: email,
+        password: password,
+      );
     } else {
       if (usernameOrEmail.isEmpty || password.isEmpty) {
         setState(() {
-          _errorMessage = "Please enter both your username/email and password.";
+          _errorMessage = "Please enter both your email and password.";
         });
         return;
       }
+
+      setState(() {
+        _isLoading = true;
+      });
+
+      authError = await diary.signIn(
+        email: usernameOrEmail,
+        password: password,
+      );
+    }
+
+    if (!mounted) return;
+
+    if (authError != null) {
+      setState(() {
+        _isLoading = false;
+        _errorMessage = authError;
+      });
+      return;
     }
 
     setState(() {
-      _isLoading = true;
+      _isLoading = false;
     });
 
-    // Simulate login / signup transition
-    Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (ctx) => const MainShellScreen()),
-        );
-      }
-    });
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (ctx) => const MainShellScreen()),
+    );
   }
 
   void _skipAsGuest() {
+    DiaryProvider.of(context).enterGuestMode();
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (ctx) => const MainShellScreen()),

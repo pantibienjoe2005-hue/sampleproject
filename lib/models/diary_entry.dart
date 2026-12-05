@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class DiaryEntry {
@@ -52,6 +53,52 @@ class DiaryEntry {
       stickers: stickers ?? List.from(this.stickers),
       isFavorite: isFavorite ?? this.isFavorite,
       fontStyle: fontStyle ?? this.fontStyle,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'body': body,
+      'date': Timestamp.fromDate(date),
+      'moodEmoji': moodEmoji,
+      'moodLabel': moodLabel,
+      'paperColor': paperColor.toARGB32(),
+      'paperPattern': paperPattern,
+      'stickers': stickers,
+      'isFavorite': isFavorite,
+      'fontStyle': fontStyle,
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
+  }
+
+  factory DiaryEntry.fromMap(Map<String, dynamic> map, {String? docId}) {
+    final rawDate = map['date'];
+    DateTime parsedDate;
+    if (rawDate is Timestamp) {
+      parsedDate = rawDate.toDate();
+    } else if (rawDate is String) {
+      parsedDate = DateTime.tryParse(rawDate) ?? DateTime.now();
+    } else {
+      parsedDate = DateTime.now();
+    }
+
+    final rawColor = map['paperColor'];
+    final colorValue = rawColor is int ? rawColor : 0xFFFBF6F1;
+
+    return DiaryEntry(
+      id: (map['id'] as String?) ?? docId ?? '',
+      title: (map['title'] as String?) ?? '',
+      body: (map['body'] as String?) ?? '',
+      date: parsedDate,
+      moodEmoji: (map['moodEmoji'] as String?) ?? '☕',
+      moodLabel: (map['moodLabel'] as String?) ?? 'Morning Coffee',
+      paperColor: Color(colorValue),
+      paperPattern: (map['paperPattern'] as String?) ?? 'lined',
+      stickers: List<String>.from(map['stickers'] ?? const []),
+      isFavorite: (map['isFavorite'] as bool?) ?? false,
+      fontStyle: (map['fontStyle'] as String?) ?? 'DM Sans',
     );
   }
 }
