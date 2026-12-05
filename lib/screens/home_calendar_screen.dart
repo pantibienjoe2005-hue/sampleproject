@@ -75,26 +75,30 @@ class _HomeCalendarScreenState extends State<HomeCalendarScreen> {
                     child: Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(6),
+                          width: 34,
+                          height: 34,
                           decoration: BoxDecoration(
-                            color: theme.primaryContainer.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
+                            border: Border.all(
+                              color: theme.outlineVariant,
+                              width: 0.8,
+                            ),
                           ),
-                          child: Icon(
-                            Icons.spa_rounded,
-                            color: theme.primaryContainer,
-                            size: 20,
+                          clipBehavior: Clip.antiAlias,
+                          child: Image.asset(
+                            'assets/Tala Arawan Star Monogram.png',
+                            fit: BoxFit.cover,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 10),
                         Flexible(
                           child: Text(
-                            'TALA ARAWAN',
+                            'Tala Arawan',
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.literata(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.1,
+                              letterSpacing: 0.5,
                               color: theme.onSurface,
                             ),
                           ),

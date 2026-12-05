@@ -295,7 +295,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 children: [
                   Text(
-                    "TALA ARAWAN — Digital Scrapbook",
+                    "Tala Arawan — Digital Scrapbook",
                     style: GoogleFonts.literata(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,

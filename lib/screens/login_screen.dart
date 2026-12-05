@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../data/diary_state.dart';
 import '../models/theme_preset.dart';
 import '../theme/app_theme.dart';
@@ -154,24 +155,28 @@ class _LoginScreenState extends State<LoginScreen> {
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.all(6),
+                            width: 34,
+                            height: 34,
                             decoration: BoxDecoration(
-                              color: theme.primaryContainer.withValues(alpha: 0.12),
                               shape: BoxShape.circle,
+                              border: Border.all(
+                                color: theme.outlineVariant,
+                                width: 0.8,
+                              ),
                             ),
-                            child: Icon(
-                              Icons.spa_rounded,
-                              color: theme.primaryContainer,
-                              size: 20,
+                            clipBehavior: Clip.antiAlias,
+                            child: Image.asset(
+                              'assets/Tala Arawan Star Monogram.png',
+                              fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 10),
                           Text(
-                            'TALA ARAWAN',
+                            'Tala Arawan',
                             style: GoogleFonts.literata(
-                              fontSize: 18,
+                              fontSize: 19,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2,
+                              letterSpacing: 0.5,
                               color: theme.onSurface,
                             ),
                           ),
@@ -217,23 +222,29 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Column(
                           children: [
                             Container(
-                              width: 64,
-                              height: 64,
+                              width: 72,
+                              height: 72,
                               decoration: BoxDecoration(
-                                color: theme.primaryContainer,
+                                color: theme.surface,
                                 shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: theme.outlineVariant,
+                                  width: 1.0,
+                                ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: theme.primaryContainer.withValues(alpha: 0.3),
-                                    blurRadius: 10,
+                                    color: theme.primaryContainer.withValues(
+                                      alpha: 0.25,
+                                    ),
+                                    blurRadius: 12,
                                     offset: const Offset(0, 4),
                                   ),
                                 ],
                               ),
-                              child: const Icon(
-                                Icons.auto_stories_rounded,
-                                color: Colors.white,
-                                size: 32,
+                              clipBehavior: Clip.antiAlias,
+                              child: Image.asset(
+                                'assets/Tala Arawan Star Monogram.png',
+                                fit: BoxFit.cover,
                               ),
                             ),
                             const SizedBox(height: 14),
@@ -278,7 +289,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   if (_errorMessage != null) ...[
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFDAD6),
                         borderRadius: BorderRadius.circular(14),
@@ -327,8 +341,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                     _buildLabel("First Name", theme),
                                     TextField(
                                       controller: _firstNameController,
-                                      style: GoogleFonts.dmSans(fontSize: 14, color: theme.onSurface),
-                                      decoration: _buildInputDecoration("Aria", theme),
+                                      style: GoogleFonts.dmSans(
+                                        fontSize: 14,
+                                        color: theme.onSurface,
+                                      ),
+                                      decoration: _buildInputDecoration(
+                                        "Aria",
+                                        theme,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -341,8 +361,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                     _buildLabel("Last Name", theme),
                                     TextField(
                                       controller: _lastNameController,
-                                      style: GoogleFonts.dmSans(fontSize: 14, color: theme.onSurface),
-                                      decoration: _buildInputDecoration("Cruz", theme),
+                                      style: GoogleFonts.dmSans(
+                                        fontSize: 14,
+                                        color: theme.onSurface,
+                                      ),
+                                      decoration: _buildInputDecoration(
+                                        "Cruz",
+                                        theme,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -354,7 +380,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextField(
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
-                            style: GoogleFonts.dmSans(fontSize: 14, color: theme.onSurface),
+                            style: GoogleFonts.dmSans(
+                              fontSize: 14,
+                              color: theme.onSurface,
+                            ),
                             decoration: _buildInputDecoration(
                               "aria.cruz@example.com",
                               theme,
@@ -365,12 +394,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
 
                         // Username or Email
-                        _buildLabel(_isSignUp ? "Choose Username" : "Username or Email", theme),
+                        _buildLabel(
+                          _isSignUp ? "Choose Username" : "Username or Email",
+                          theme,
+                        ),
                         TextField(
                           controller: _usernameOrEmailController,
-                          style: GoogleFonts.dmSans(fontSize: 14, color: theme.onSurface),
+                          style: GoogleFonts.dmSans(
+                            fontSize: 14,
+                            color: theme.onSurface,
+                          ),
                           decoration: _buildInputDecoration(
-                            _isSignUp ? "aria_cruz" : "aria.cruz or your@email.com",
+                            _isSignUp
+                                ? "aria_cruz"
+                                : "aria.cruz or your@email.com",
                             theme,
                             icon: Icons.person_outline_rounded,
                           ),
@@ -382,7 +419,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         TextField(
                           controller: _passwordController,
                           obscureText: _obscurePassword,
-                          style: GoogleFonts.dmSans(fontSize: 14, color: theme.onSurface),
+                          style: GoogleFonts.dmSans(
+                            fontSize: 14,
+                            color: theme.onSurface,
+                          ),
                           decoration: _buildInputDecoration(
                             "••••••••",
                             theme,
@@ -410,7 +450,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextField(
                             controller: _confirmPasswordController,
                             obscureText: _obscureConfirmPassword,
-                            style: GoogleFonts.dmSans(fontSize: 14, color: theme.onSurface),
+                            style: GoogleFonts.dmSans(
+                              fontSize: 14,
+                              color: theme.onSurface,
+                            ),
                             decoration: _buildInputDecoration(
                               "••••••••",
                               theme,
@@ -419,16 +462,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                   _obscureConfirmPassword
                                       ? Icons.visibility_off_outlined
                                       : Icons.visibility_outlined,
-                                size: 18,
-                                color: theme.onSurfaceVariant,
+                                  size: 18,
+                                  color: theme.onSurfaceVariant,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword;
+                                  });
+                                },
                               ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscureConfirmPassword = !_obscureConfirmPassword;
-                                });
-                              },
                             ),
-                          ),
                           ),
                           const SizedBox(height: 14),
                         ],
@@ -455,7 +499,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                     height: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation(Colors.white),
+                                      valueColor: AlwaysStoppedAnimation(
+                                        Colors.white,
+                                      ),
                                     ),
                                   )
                                 : Row(
@@ -469,7 +515,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                         ),
                                       ),
                                       const SizedBox(width: 8),
-                                      const Icon(Icons.arrow_forward_rounded, size: 18),
+                                      const Icon(
+                                        Icons.arrow_forward_rounded,
+                                        size: 18,
+                                      ),
                                     ],
                                   ),
                           ),
@@ -578,7 +627,11 @@ class _LoginScreenState extends State<LoginScreen> {
         fontSize: 14,
       ),
       prefixIcon: icon != null
-          ? Icon(icon, size: 18, color: theme.onSurfaceVariant.withValues(alpha: 0.7))
+          ? Icon(
+              icon,
+              size: 18,
+              color: theme.onSurfaceVariant.withValues(alpha: 0.7),
+            )
           : null,
       suffixIcon: suffixIcon,
       fillColor: theme.surfaceContainerLow,

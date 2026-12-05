@@ -53,7 +53,7 @@ class _TalaArawanAppState extends State<TalaArawanApp> {
               FirebaseAuth.instance.currentUser != null;
 
           return MaterialApp(
-            title: 'TALA ARAWAN — Digital Diary',
+            title: 'Tala Arawan — Digital Diary',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.buildTheme(_diaryController.currentTheme),
             home: isLoggedIn ? const MainShellScreen() : const LoginScreen(),

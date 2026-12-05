@@ -8,7 +8,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // 1. Verify Login screen
-    expect(find.text('TALA ARAWAN'), findsOneWidget);
+    expect(find.text('Tala Arawan'), findsOneWidget);
     expect(find.text('Welcome Back'), findsOneWidget);
     expect(find.text('Log In'), findsWidgets);
 
